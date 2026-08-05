@@ -51,8 +51,8 @@ class PNSet {
   get value() {
     const result = [];
     for (const item of Object.keys(this.#added)) {
-      const p = PNSet.#sum(this.#added);
-      const n = PNSet.#sum(this.#removed);
+      const p = PNSet.#sum(this.#added[item]);
+      const n = PNSet.#sum(this.#removed[item]);
       if (p > n) result.push(item);
     }
     return result;
@@ -70,14 +70,14 @@ class PNSet {
 // Usage
 
 console.log('Replica 0');
-const set0 = new PNSet(0);
+const set0 = new PNSet({ id: 0 });
 set0.add('a');
 set0.add('b');
 set0.remove('a');
 console.log({ id0: set0.value });
 
 console.log('Replica 1');
-const set1 = new PNSet(1);
+const set1 = new PNSet({ id: 1 });
 set1.add('b');
 set1.add('c');
 set1.remove('b');
