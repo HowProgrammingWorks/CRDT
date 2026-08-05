@@ -28,7 +28,7 @@ class Counter {
     for (const op of ops) {
       if (!this.#applied.has(op.id)) {
         this.#ops.push(op);
-        this.#applied.add(op.opId);
+        this.#applied.add(op.id);
       }
     }
   }
