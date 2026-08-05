@@ -32,7 +32,8 @@ const merge = (schema) => (state, delta) => {
       delete result[key];
     } else if (value?.add) {
       const prev = res || [];
-      result[key] = Array.from(new Set([...prev, ...value.add]));
+      const merged = [...prev, ...value.add];
+      result[key] = Array.from(new Set(merged));
     } else if (typeof value === 'object' && !Array.isArray(value)) {
       const def = schema[key] || {};
       result[key] = merge(def)(res || {}, value);
