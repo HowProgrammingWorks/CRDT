@@ -6,8 +6,8 @@ const delta = (schema) => (initial, modified) => {
     const next = modified[key];
     const prev = initial[key];
     if (typeof next === 'object' && !Array.isArray(next)) {
-      const def = schema[key] || {};
-      result[key] = delta(def)(prev || {}, next);
+      const def = schema[key] ?? {};
+      result[key] = delta(def)(prev ?? {}, next);
     } else if (Array.isArray(next)) {
       const add = next.filter((v) => !prev?.includes(v));
       if (add.length > 0) result[key] = { add };
@@ -31,14 +31,14 @@ const merge = (schema) => (state, delta) => {
     if (value?.deleted) {
       delete result[key];
     } else if (value?.add) {
-      const prev = res || [];
+      const prev = res ?? [];
       const merged = [...prev, ...value.add];
       result[key] = Array.from(new Set(merged));
     } else if (typeof value === 'object' && !Array.isArray(value)) {
-      const def = schema[key] || {};
-      result[key] = merge(def)(res || {}, value);
+      const def = schema[key] ?? {};
+      result[key] = merge(def)(res ?? {}, value);
     } else if (schema[key] === 'counter') {
-      result[key] = value + (res || 0);
+      result[key] = value + (res ?? 0);
     } else {
       result[key] = value;
     }
